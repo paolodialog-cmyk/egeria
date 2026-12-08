@@ -115,8 +115,8 @@ body.t-verde .hv-shade{background:linear-gradient(90deg,rgba(9,40,30,.85) 0%,rgb
 .hv-after{background:var(--deep);padding:0 0 48px}
 body.t-verde .hv-after{background:var(--bg)}
 .hv-after .promo{margin-top:0}
-.hv-caption{margin:0 0 18px;font-size:.88rem;color:var(--deep-ink);opacity:.75}
-body.t-verde .hv-caption{color:var(--muted);opacity:1}
+.hv-tag{position:absolute;top:calc(24px + var(--p)*7vh);right:calc(4vw + var(--p)*4vw);z-index:2;color:#fff;font-size:.85rem;background:rgba(0,0,0,.35);padding:6px 12px;border-radius:999px}
+@media (max-width:700px){.hv-tag{display:none}}
 body.t-verde .hv-after .promo b{color:#fff}
 @media (max-width:700px){.hv{height:150vh}.hv-shade{background:linear-gradient(0deg,rgba(8,14,24,.9) 0%,rgba(8,14,24,.5) 60%,rgba(8,14,24,.15) 100%)}.hv-over{justify-content:flex-end;padding-bottom:84px}.hv-over .lead{font-size:1.05rem}.hv-cap{display:none}}
 @media (prefers-reduced-motion:reduce){.hv{height:auto}.hv-stick{position:relative;top:0;height:calc(100vh - 76px)}.hv-frame{--p:0!important}}
@@ -450,9 +450,10 @@ const V={
     <p class="lead">Luce e gas per la tua azienda e per la tua casa, con un consulente vero e il 20% di sconto sulla quota fissa per il primo anno.</p>
     <div class="ctas"><a class="btn btn-main" href="#/r10">Scopri l’offerta R10</a><a class="btn btn-ghost" href="#/simulatore">Calcola quanto risparmi</a></div>
   </div>
+  <span class="hv-tag">La campagna R10 · Ravenna FC 2026/27</span>
   <button class="hv-pause" type="button" aria-pressed="false">Pausa</button>
 </div></div></section>
-<div class="hv-after"><div class="wrap"><p class="hv-caption">Nel video: la campagna R10 · Ravenna FC 2026/27</p><div class="r10-band"><span class="r10">R10</span><div><b>Segna come Ronaldinho: −20% su luce e gas</b><small>Per il primo anno, sulla quota fissa (commercializzazione e vendita o QVd fissa), espressa in euro per punto di prelievo al mese.</small></div><a class="btn" href="#/r10">Attiva l’offerta R10</a></div></div></div>
+<div class="hv-after"><div class="wrap"><div class="r10-band"><span class="r10">R10</span><div><b>Segna come Ronaldinho: −20% su luce e gas</b><small>Per il primo anno, sulla quota fissa (commercializzazione e vendita o QVd fissa), espressa in euro per punto di prelievo al mese.</small></div><a class="btn" href="#/r10">Attiva l’offerta R10</a></div></div></div>
 <div class="strip"><div class="wrap">
   <a href="tel:+390236747074"><strong>02 3674 7074</strong><span>Servizio clienti, parli con una persona</span></a>
   <a href="#/sedi"><strong>5 sedi e sportelli</strong><span>Milano, Bergamo, Jesi, Marina di Pisticci, Gravina di Catania</span></a>
@@ -667,7 +668,7 @@ function bindHero(){
   b.onclick=()=>{if(v.paused){v.play();b.textContent='Pausa';b.setAttribute('aria-pressed','false')}else{v.pause();b.textContent='Play';b.setAttribute('aria-pressed','true')}};
   if(rm) return;
   let tk=false;
-  const upd=()=>{tk=false;if(!document.body.contains(hv))return;const r=hv.getBoundingClientRect();const run=hv.offsetHeight-(innerHeight-76);const p=Math.min(1,Math.max(0,-r.top/(run*.7)));fr.style.setProperty('--p',p.toFixed(3));hv.querySelector('.hv-over').style.setProperty('--p',p.toFixed(3));hv.querySelector('.hv-pause').style.setProperty('--p',p.toFixed(3))};
+  const upd=()=>{tk=false;if(!document.body.contains(hv))return;const r=hv.getBoundingClientRect();const run=hv.offsetHeight-(innerHeight-76);const p=Math.min(1,Math.max(0,-r.top/(run*.7)));fr.style.setProperty('--p',p.toFixed(3));hv.querySelector('.hv-over').style.setProperty('--p',p.toFixed(3));hv.querySelector('.hv-pause').style.setProperty('--p',p.toFixed(3));hv.querySelector('.hv-tag').style.setProperty('--p',p.toFixed(3))};
   window.onscroll=()=>{if(!tk){tk=true;requestAnimationFrame(upd)}}; upd();
 }
 
